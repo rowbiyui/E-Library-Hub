@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Panel - E-Library Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --accent-color: #e74c3c;
+      --light-color: #ecf0f1;
+      --dark-color: #2c3e50;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    
+    .navbar-dark {
+      background-color: var(--secondary-color) !important;
+    }
+    
+    .student-hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+              url('image/vecteezy_old-books.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 80px 0;
+  margin-bottom: 30px;
+}
+
+    
+    .dashboard-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      height: 100%;
+      margin-bottom: 25px;
+    }
+    
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    
+    .dashboard-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary-color), #2980b9);
+      color: white;
+    }
+    
+    .quick-action {
+      text-align: center;
+      padding: 20px;
+      border-radius: 20px;
+      background-color: white;
+      transition: all 0.3s;
+      height: 100%;
+    }
+    
+    .quick-action:hover {
+      background-color: var(--light-color);
+    }
+    
+    .action-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .resource-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      height: 100%;
+      margin-bottom: 20px;
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    
+    .resource-card .card-img-top {
+      height: 160px;
+      object-fit: cover;
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .badge-category {
+      font-size: 0.8rem;
+      padding: 0.4em 0.6em;
+    }
+    
+    .footer {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .user-status {
+      display: flex;
+      align-items: center;
+      color: white;
+      margin-right: 15px;
+    }
+    
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-weight: bold;
+      color: white;
+    }
+    
+    .progress {
+      height: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .recent-activity {
+      list-style-type: none;
+      padding: 0;
+    }
+    
+    .recent-activity li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .recent-activity li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index2.html">
+        <i class="fas fa-book-open me-2"></i>E-Library Hub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" title="Toggle navigation" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index2.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resources.html">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+        
+        </ul>
+        <div class="d-flex align-items-center">
+          <div class="user-status">
+            <div class="user-avatar">S</div>
+            <span>Hi, Sarah</span>
+          </div>
+          <button class="btn btn-outline-light ms-3" id="logoutBtn">
+            <i class="fas fa-sign-out-alt me-1"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="student-hero">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold mb-4">Student Dashboard</h1>
+      <p class="lead mb-4">Welcome back! Here's what's happening with your studies today.</p>
+    </div>
+  </section>
+
+  
+
+    <!-- Main Content Area -->
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-lg-8">
+        <!-- Quick Actions -->
+<div class="card dashboard-card mb-12">
+  <div class="card-header bg-white">
+    <h5 class="mb-0">Quick Actions</h5>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6 col-6 mb-3">
+        <a href="resources.html" class="text-decoration-none">
+          <div class="quick-action">
+            <div class="action-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h6>Find Resources</h6>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-6 mb-3">
+        <a href="my-books.html" class="text-decoration-none">
+          <div class="quick-action">
+            <div class="action-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h6>My Reading</h6>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+       
+      <!-- Right Column -->
+      <div class="col-lg-4">
+        
+
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>E-Library Hub</h5>
+          <p>Empowering students with knowledge and resources.</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index2.html" class="text-white">Dashboard</a></li>
+            <li><a href="resources.html" class="text-white">Resources</a></li>
+            <li><a href="categories.html" class="text-white">Categories</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h5>Support</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white">Help Center</a></li>
+            <li><a href="#" class="text-white">Tutorials</a></li>
+            <li><a href="#" class="text-white">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Connect With Us</h5>
+          <p><i class="fas fa-envelope me-2"></i> students@elibraryhub.com</p>
+          <div class="d-flex mt-3">
+            <a href="#" class="text-white me-3" title="Facebook"><i class="fab fa-facebook-f fa-lg"></i></a>
+            <a href="#" class="text-white me-3" title="Twitter"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="#" class="text-white me-3" title="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#" class="text-white" title="LinkedIn"><i class="fab fa-linkedin-in fa-lg"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="mt-4 bg-light">
+      <div class="text-center">
+        <p>© 2023 E-Library Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Fetch logged-in user's name -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Fetch the logged-in user's first name from the server
+    fetch('get_user.php')
+  .then(response => response.json())
+  .then(data => {
+    if (data.first_name) {
+      // Capitalize first letter and make rest lowercase
+      const formattedName = data.first_name.charAt(0).toUpperCase() + data.first_name.slice(1).toLowerCase();
+
+      document.querySelector('.user-status span').textContent = `Hi, ${formattedName}`;
+      document.querySelector('.user-avatar').textContent = formattedName.charAt(0);
+    } else {
+      // Not logged in — redirect to login
+      window.location.href = 'index.html';
+    }
+  })
+  .catch(err => console.error('Error fetching user:', err));
+
+
+    // Setup logout event listener
+    setupEventListeners();
+  });
+
+  function setupEventListeners() {
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener('click', function() {
+      try { sessionStorage.clear(); localStorage.clear(); } catch(e) {}
+      window.location.href = 'index.html';
+    });
+  }
+  </script>
+
+
+</body>
+</html>

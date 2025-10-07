@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Library Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --accent-color: #e74c3c;
+      --light-color: #ecf0f1;
+      --dark-color: #2c3e50;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    
+    .navbar-dark {
+      background-color: var(--secondary-color) !important;
+    }
+    
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('image/vecteezy_old-books.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 0;
+    }
+    
+    .stat-box {
+      text-align: center;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      background-color: white;
+      transition: transform 0.3s;
+    }
+    
+    .stat-box:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      color: #7f8c8d;
+      font-weight: 500;
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    
+    .resource-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      height: 100%;
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+    
+    .resource-card .card-img-top {
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .footer {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 60px 0 20px;
+    }
+    
+    .footer a {
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer a:hover {
+      color: var(--primary-color) !important;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: #2980b9;
+      border-color: #2980b9;
+    }
+    
+    .btn-outline-primary {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .modal-content {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .modal-header {
+      background-color: var(--secondary-color);
+      color: white;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    
+    .account-type-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .account-type-btn {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .account-type-btn.active {
+      border-color: var(--primary-color);
+      background-color: rgba(52, 152, 219, 0.1);
+    }
+    
+    .account-type-btn i {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: var(--dark-color);
+    }
+    
+    .account-type-btn.active i {
+      color: var(--primary-color);
+    }
+    
+    .user-status {
+      display: flex;
+      align-items: center;
+      color: white;
+      margin-right: 15px;
+    }
+    
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-weight: bold;
+      color: white;
+    }
+    
+    .guest-clickable {
+      cursor: pointer;
+    }
+    
+    .form-message {
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      text-align: center;
+    }
+    
+    .form-message.error {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    
+    .form-message.success {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    .account-type-btn[data-account-type="admin"] i {
+  color: #dc3545; /* Red color for admin */
+}
+
+.account-type-btn.active[data-account-type="admin"] i {
+  color: #dc3545; /* Keep red color when active */
+}
+
+.account-type-btn.active[data-account-type="admin"] {
+  border-color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+}
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-book-open me-2"></i>E-Library Hub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link guest-clickable" href="#">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link guest-clickable" href="#">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link guest-clickable" href="#">About</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <div class="user-status" id="userStatus">
+            <span>Welcome, Guest</span>
+          </div>
+          <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold mb-4">Welcome to E-Library Hub</h1>
+      <p class="lead mb-4">Access thousands of resources, books, and research materials all in one place</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="input-group mb-3">
+          </div>
+          <div class="mt-3">
+            <span class="text-light">Popular searches: </span>
+            <a href="#" class="badge bg-light text-dark me-1 guest-clickable">JavaScript</a>
+            <a href="#" class="badge bg-light text-dark me-1 guest-clickable">Python</a>
+            <a href="#" class="badge bg-light text-dark me-1 guest-clickable">Data Science</a>
+            <a href="#" class="badge bg-light text-dark guest-clickable">Web Development</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Features Section -->
+  <section class="container my-5">
+    <h2 class="text-center mb-5">Why Choose E-Library Hub?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <div class="feature-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Extensive Collection</h3>
+          <p>Access thousands of books, research papers, and educational resources across various disciplines.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <div class="feature-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Advanced Search</h3>
+          <p>Find exactly what you need with our powerful search and filtering options.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <div class="feature-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>24/7 Access</h3>
+          <p>Access our resources anytime, anywhere with our cloud-based platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Section -->
+  <section class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Popular Resources</h2>
+      <a href="#" class="btn btn-outline-primary guest-clickable">View All</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card resource-card">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'><rect fill='%233a6ea5' width='300' height='200'/><text fill='%23ffffff' font-family='Arial' font-size='20' x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'>Programming</text></svg>" class="card-img-top" alt="Resource">
+          <div class="card-body">
+            <h5 class="card-title">JavaScript Advanced Concepts</h5>
+            <p class="card-text">A comprehensive guide to advanced JavaScript concepts and ES6+ features.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-primary">Programming</span>
+              <a href="#" class="btn btn-sm btn-primary guest-clickable">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card resource-card">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'><rect fill='%23004e98' width='300' height='200'/><text fill='%23ffffff' font-family='Arial' font-size='20' x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'>Science</text></svg>" class="card-img-top" alt="Resource">
+          <div class="card-body">
+            <h5 class="card-title">Data Structures and Algorithms</h5>
+            <p class="card-text">Learn the fundamentals of data structures and algorithms with practical examples.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-success">Computer Science</span>
+              <a href="#" class="btn btn-sm btn-primary guest-clickable">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card resource-card">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'><rect fill='%23ff6b6b' width='300' height='200'/><text fill='%23ffffff' font-family='Arial' font-size='20' x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'>Mathematics</text></svg>" class="card-img-top" alt="Resource">
+          <div class="card-body">
+            <h5 class="card-title">Calculus Made Easy</h5>
+            <p class="card-text">A beginner-friendly approach to understanding calculus concepts and applications.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-danger">Mathematics</span>
+              <a href="#" class="btn btn-sm btn-primary guest-clickable">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card bg-light border-0 p-5 text-center">
+          <h2>Stay Updated</h2>
+          <p class="mb-4">Subscribe to our newsletter to receive updates on new resources and features.</p>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control form-control-lg" placeholder="Your email address">
+            <button class="btn btn-primary guest-clickable" type="button">Subscribe</button>
+          </div>
+          <small class="text-muted">We respect your privacy. Unsubscribe at any time.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>E-Library Hub</h5>
+          <p>Providing access to knowledge and resources for everyone.</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white">Home</a></li>
+            <li><a href="#" class="text-white guest-clickable">Resources</a></li>
+            <li><a href="#" class="text-white guest-clickable">Categories</a></li>
+            <li><a href="#" class="text-white guest-clickable">About</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h5>Legal</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white guest-clickable">Privacy Policy</a></li>
+            <li><a href="#" class="text-white guest-clickable">Terms of Service</a></li>
+            <li><a href="#" class="text-white guest-clickable">Copyright</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact Us</h5>
+          <p><i class="fas fa-envelope me-2"></i> support@elibraryhub.com</p>
+          <p><i class="fas fa-phone me-2"></i> (123) 456-7890</p>
+          <div class="d-flex mt-3">
+            <a href="#" class="text-white me-3 guest-clickable"><i class="fab fa-facebook-f fa-lg"></i></a>
+            <a href="#" class="text-white me-3 guest-clickable"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="#" class="text-white me-3 guest-clickable"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#" class="text-white guest-clickable"><i class="fab fa-linkedin-in fa-lg"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="mt-4 bg-light">
+      <div class="text-center">
+        <p>© 2023 E-Library Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Login to Your Account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" action="login.php" method="POST">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="loginEmail" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" name="password" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+            <div id="loginMsg" class="mt-3 text-center"></div>
+          </form>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <p>Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">Create New Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm" action="register.php" method="POST">
+          <div class="row mb-3">
+            <div class="col">
+              <label for="firstName" class="form-label">First Name</label>
+              <input type="text" class="form-control" id="firstName" name="first_name" required>
+            </div>
+            <div class="col">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="lastName" name="last_name" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="registerEmail" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="registerPassword" name="password" required>
+            <div class="password-validation">
+              <div id="length-validation" class="invalid">At least 8 characters</div>
+              <div id="number-validation" class="invalid">Contains a number</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirm_password" required>
+            <div id="password-match" class="password-validation"></div>
+          </div>
+          
+          <!-- Admin Code Field (Initially Hidden) -->
+          <div class="mb-3" id="adminCodeField" style="display: none;">
+            <label for="adminCode" class="form-label">Admin Authorization Code</label>
+            <input type="password" class="form-control" id="adminCode" name="admin_code" placeholder="Enter admin authorization code">
+            <div class="form-text">Required for admin account registration</div>
+          </div>
+          
+          <div class="account-type-selector">
+            <div class="account-type-btn" data-account-type="student">
+              <i class="fas fa-user-graduate"></i>
+              <div>Student</div>
+            </div>
+            <div class="account-type-btn" data-account-type="educator">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <div>Educator</div>
+            </div>
+            <div class="account-type-btn" data-account-type="researcher">
+              <i class="fas fa-flask"></i>
+              <div>Researcher</div>
+            </div>
+            <div class="account-type-btn" data-account-type="admin">
+              <i class="fas fa-shield-alt"></i>
+              <div>Admin</div>
+            </div>
+          </div>
+          <input type="hidden" id="accountType" name="accountType" value="student">
+          <button type="submit" class="btn btn-primary w-100" id="registerButton">Register</button>
+          <div id="registerMsg" class="mt-3 text-center"></div>
+        </form>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login here</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Track user login status
+    let isLoggedIn = false;
+    let currentUser = null;
+
+    // Account type selection with admin code handling
+document.querySelectorAll('.account-type-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.account-type-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const accountType = this.dataset.accountType;
+    document.getElementById('accountType').value = accountType;
+    
+    // Show admin code field only for admin account type
+    const adminCodeField = document.getElementById('adminCodeField');
+    if (accountType === 'admin') {
+      adminCodeField.style.display = 'block';
+      document.getElementById('adminCode').setAttribute('required', 'required');
+    } else {
+      adminCodeField.style.display = 'none';
+      document.getElementById('adminCode').removeAttribute('required');
+    }
+  });
+});
+
+// Initialize the first account type as active
+document.querySelector('.account-type-btn').classList.add('active');
+
+    // Password validation
+    const passwordInput = document.getElementById('registerPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const lengthValidation = document.getElementById('length-validation');
+    const numberValidation = document.getElementById('number-validation');
+    const passwordMatch = document.getElementById('password-match');
+    const registerButton = document.getElementById('registerButton');
+
+    passwordInput.addEventListener('input', validatePassword);
+    confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+
+    function validatePassword() {
+      const password = passwordInput.value;
+      
+      // Validate length
+      if (password.length >= 8) {
+        lengthValidation.className = 'valid';
+      } else {
+        lengthValidation.className = 'invalid';
+      }
+      
+      // Validate number
+      if (/\d/.test(password)) {
+        numberValidation.className = 'valid';
+      } else {
+        numberValidation.className = 'invalid';
+      }
+      
+      validatePasswordMatch();
+    }
+
+    function validatePasswordMatch() {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      
+      if (confirmPassword === '') {
+        passwordMatch.textContent = '';
+        passwordMatch.className = '';
+      } else if (password === confirmPassword) {
+        passwordMatch.textContent = 'Passwords match';
+        passwordMatch.className = 'valid';
+      } else {
+        passwordMatch.textContent = 'Passwords do not match';
+        passwordMatch.className = 'invalid';
+      }
+    }
+
+    // Register form
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirm_password');
+      
+      // Validate passwords match
+      if (password !== confirmPassword) {
+        const msgDiv = document.getElementById('registerMsg');
+        msgDiv.classList.remove('text-success');
+        msgDiv.classList.add('text-danger');
+        msgDiv.textContent = "Passwords do not match!";
+        return;
+      }
+      
+      try {
+        const response = await fetch('register.php', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const result = await response.text();
+        const msgDiv = document.getElementById('registerMsg');
+        
+        if (response.ok) {
+          msgDiv.classList.remove('text-danger');
+          msgDiv.classList.add('text-success');
+          msgDiv.textContent = result;
+          
+          // Clear form
+          document.getElementById('registerForm').reset();
+          lengthValidation.className = 'invalid';
+          numberValidation.className = 'invalid';
+          passwordMatch.textContent = '';
+          passwordMatch.className = '';
+          
+          // Close modal after 2s
+          setTimeout(() => {
+            const registerModal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+            registerModal.hide();
+            
+            // Show login modal
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+          }, 2000);
+        } else {
+          msgDiv.classList.remove('text-success');
+          msgDiv.classList.add('text-danger');
+          msgDiv.textContent = result;
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        const msgDiv = document.getElementById('registerMsg');
+        msgDiv.classList.remove('text-success');
+        msgDiv.classList.add('text-danger');
+        msgDiv.textContent = "An error occurred during registration. Please try again.";
+      }
+    });
+
+    // Login form
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      
+      try {
+        const response = await fetch('login.php', {
+          method: 'POST',
+          body: formData
+        });
+        
+        if (response.redirected) {
+          // If login was successful, redirect to index2.html
+          window.location.href = response.url;
+        } else {
+          const result = await response.text();
+          const msgDiv = document.getElementById('loginMsg');
+          
+          msgDiv.classList.remove('text-success');
+          msgDiv.classList.add('text-danger');
+          msgDiv.textContent = result;
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        const msgDiv = document.getElementById('loginMsg');
+        msgDiv.classList.remove('text-success');
+        msgDiv.classList.add('text-danger');
+        msgDiv.textContent = "An error occurred during login. Please try again.";
+      }
+    });
+
+    // Function to handle guest click actions
+    function handleGuestClick(e) {
+      if (!isLoggedIn) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Show login modal
+        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        loginModal.show();
+        
+        return false;
+      }
+      return true;
+    }
+
+    // Add click event listeners to all guest-clickable elements
+    function attachGuestClickListeners() {
+      document.querySelectorAll('.guest-clickable').forEach(element => {
+        element.addEventListener('click', handleGuestClick);
+      });
+    }
+
+    // Initialize the first account type as active
+    document.querySelector('.account-type-btn').classList.add('active');
+    
+    // Attach guest click listeners on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      attachGuestClickListeners();
+    });
+  </script>
+</body>
+</html>
